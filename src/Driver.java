@@ -25,9 +25,9 @@ public class Driver {
                 {
                     JOptionPane.showMessageDialog(null, "Congratulations! You guessed correctly. The word was " + word + ".");
                     break;
-                }else if(j.numGuesses > 3)
+                }else if(j.numGuesses > 1)
                 {
-                    JOptionPane.showMessageDialog(null, "Better luck nect time! You're out of guesses. The word was " + word + ".");
+                    JOptionPane.showMessageDialog(null, "Better luck next time! You're out of guesses. The word was " + word + ".");
                     break;
                 }
             }
