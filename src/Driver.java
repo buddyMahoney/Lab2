@@ -11,25 +11,22 @@ public class Driver {
         Jumble j = new Jumble(word);
         //String jumbledWord = j.jumbler();
 
-        String guess = JOptionPane.showInputDialog(null, "Your jumbled word is " + j.jumbledWord + "! Make a guess");
+        String guess = JOptionPane.showInputDialog(null, "Your jumbled word is " + j.getJumbledWord() + "! Make a guess");
 
-        if(guess.equalsIgnoreCase(word))
+        while(j.getNumGuesses() < 3)
         {
-            JOptionPane.showMessageDialog(null, "Congratulations! You guessed correctly. The word was " + word);
-        }else
-        {
-            while (!guess.equalsIgnoreCase(word)) {
-                j.numGuesses++;
-                String attempt = JOptionPane.showInputDialog(null, "Oops.. that's incorrect. Try again! Your jumbled word is " + j.jumbledWord + "!");
-                if(attempt.equalsIgnoreCase(word))
-                {
-                    JOptionPane.showMessageDialog(null, "Congratulations! You guessed correctly. The word was " + word + ".");
-                    break;
-                }else if(j.numGuesses > 1)
-                {
-                    JOptionPane.showMessageDialog(null, "Better luck next time! You're out of guesses. The word was " + word + ".");
-                    break;
-                }
+            if(j.makeAGuess(guess))
+            {
+                JOptionPane.showMessageDialog(null, "Congratulations! You guessed correctly. The word was " + word);
+                break;
+            }
+            else if(j.getNumGuesses() == 3)
+            {
+                JOptionPane.showMessageDialog(null, "Better luck next time! You're out of guesses. The word was " + word + ".");
+            }
+            else
+            {
+                guess = JOptionPane.showInputDialog(null, "Oops.. that's incorrect. Try again! Your jumbled word is " + j.getJumbledWord() + "!");
             }
         }
     }
